@@ -1,5 +1,6 @@
 package Clase_3_ej5;
 
+/** A car with its plate, type, brand and year. */
 public class Automovil {
 	private String placa, tipo, marca;
 	private int año;

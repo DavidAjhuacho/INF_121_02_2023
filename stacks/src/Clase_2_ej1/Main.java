@@ -1,8 +1,9 @@
 package Clase_2_ej1;
 
+/** Exercises with a stack of practices. */
 public class Main {
 //Inciso a) Mostrar todas las practicas con nota de aprobaci´on (nota ≥ 51).
-
+	// All practices are saved so A stays the same
 	static void mostrarPra(PilaP A) {
 		PilaP auxPila = new PilaP();
 		while (!A.esVacia()) {
@@ -16,7 +17,7 @@ public class Main {
 	}
 
 //Inciso b) Verificar
-
+	// Checks if a student has a practice; the loop never stops early so A can be restored
 	static boolean verif(PilaP A, String X) {
 		PilaP auxPila = new PilaP();
 		int existe = 0;
@@ -28,15 +29,11 @@ public class Main {
 			auxPila.adicionar(x);
 		}
 		A.vaciar(auxPila);
-		if (existe == 1) {
-			return true;
-		} else {
-			return false;
-		}
+		return existe == 1;
 	}
 
 	// Inciso c)
-
+	// Average grade of practice k; returns -1 when there are none
 	static double calcProm(PilaP A, int k) {
 		int contador = 0;
 		double suma = 0;
@@ -54,8 +51,7 @@ public class Main {
 			System.out.println("Error no existe");
 			return -1;
 		} else {
-			double res = ((double) suma / (double) contador);
-			return res;
+			return suma / contador;
 		}
 	}
 

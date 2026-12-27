@@ -1,8 +1,10 @@
 package ej7;
 
+/** Exercises with a circular queue of characters. */
 public class Main {
 
 	// Inciso a)
+	// Checks if X can be read from any starting point, by rotating the queue once per round
 	static boolean verif(ColaCircularCh A, String X) {
 		int existe = 0;
 		int n = A.nroElem();
@@ -20,14 +22,11 @@ public class Main {
 			char che = A.eliminar();
 			A.adicionar(che);
 		}
-		if (existe == 1) {
-			return true;
-		} else {
-			return false;
-		}
+		return existe == 1;
 	}
 
 	// Inciso b) mover los mas repetidos al principio
+	// First finds the highest count, then moves every letter that reaches it
 	static void moverPrin(ColaCircularCh A) {
 		int maximaCantidad = 0;
 		for (char ch = 'A'; ch <= 'Z'; ch++) {
@@ -60,8 +59,7 @@ public class Main {
 			}
 			if (cnt == maximaCantidad) {
 				// movemos a las letras con el valor ch al principio
-				int m = A.nroElem();
-				for (int i = 0; i < m; i++) {
+				for (int i = 0; i < n; i++) {
 					char x = A.eliminar();
 					if (x == ch) {
 						principio.adicionar(x);
@@ -77,6 +75,7 @@ public class Main {
 
 	// Inciso c)
 	// Eliminar repetidos y conservar solo uno
+	// Keeps the first copy of each character and drops the later ones
 	static void eliRep(ColaCircularCh A) {
 		ColaCircularCh aux = new ColaCircularCh();
 		ColaCircularCh sinRep = new ColaCircularCh();
@@ -96,10 +95,10 @@ public class Main {
 	}
 
 	// Inciso d)
-
+	// Each round takes the front element and puts it back one place earlier than the previous one
 	static void invertir(ColaCircularCh A) {
 		int n = A.nroElem() - 1;// en n iteraciones la cola estara invertida
-		int rango = A.nroElem() - 1;
+		int rango = n;
 		for (int i = 1; i <= n; i++) {
 			char x = A.eliminar();
 			for (int j = 1; j <= n; j++) {
@@ -114,8 +113,6 @@ public class Main {
 	}
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-
 		ColaCircularCh A = new ColaCircularCh();
 		int n = Leer.datoInt();
 		A.llenar(n);

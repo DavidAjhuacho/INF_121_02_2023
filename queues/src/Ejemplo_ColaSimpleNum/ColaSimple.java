@@ -1,26 +1,18 @@
 package Ejemplo_ColaSimpleNum;
 
+/** Simple array-based queue of integers. */
 public class ColaSimple extends Cola {
 	ColaSimple() {
-		super();
 	}
 
 	// Para ver si una cola esta vacia
 	boolean esVacia() {
-		if (fr == fi) {
-			return true;
-		} else {
-			return false;
-		}
+		return fr == fi;
 	}
 
 	// Para ver si una cola esta llena
 	boolean esLlena() {
-		if (fi == max - 1) {
-			return true;
-		} else {
-			return false;
-		}
+		return fi == max - 1;
 	}
 
 	void adicionar(int x) {
@@ -32,6 +24,7 @@ public class ColaSimple extends Cola {
 		}
 	}
 
+	// Only fr moves, so freed slots are not reused; returns 0 when empty
 	int eliminar() {
 		int x = 0;
 		if (esVacia()) {
@@ -54,12 +47,14 @@ public class ColaSimple extends Cola {
 		return fi - fr;
 	}
 
+	// Moves everything from Z to this queue, keeping the order
 	void vaciar(ColaSimple Z) {
 		while (!Z.esVacia()) {
 			adicionar(Z.eliminar());
 		}
 	}
 
+	// Elements must be removed to be read, so an auxiliary queue restores them
 	void mostrar() {
 		if (esVacia()) {
 			System.out.println("Cola simple vacia");

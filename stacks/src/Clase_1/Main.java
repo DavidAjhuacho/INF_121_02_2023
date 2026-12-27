@@ -1,9 +1,10 @@
 package Clase_1;
 
+/** Exercises with a stack of integers. */
 public class Main {
 
 	// Inciso a) Eliminar pares
-
+	// Even values are popped but not saved, so they are lost
 	static void eliPares(PilaNum A) {
 		PilaNum aux = new PilaNum();
 		// Traspasar todo de A a aux
@@ -17,6 +18,7 @@ public class Main {
 	}
 
 	// Inciso b) Mandar al principio un valor x
+	// A is emptied first so x ends up at the bottom
 	static void mandarPrin(PilaNum A, int x) {
 		PilaNum auxPila = new PilaNum();
 		auxPila.vaciar(A);
@@ -25,6 +27,7 @@ public class Main {
 	}
 
 	// Inciso c) Contar cuantos 3's hay
+	// Popped values are saved so A stays the same
 	static int contar(PilaNum A) {
 		int cnt = 0;
 		PilaNum auxPila = new PilaNum();

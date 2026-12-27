@@ -1,5 +1,6 @@
 package Clase_1;
 
+/** Array-based stack of integers. */
 public class PilaNum extends Vector {
 	// Ponemos los atributos y los encapsulamos
 	private int tope;
@@ -15,24 +16,16 @@ public class PilaNum extends Vector {
 	// Creamos una funcion booleana
 
 	boolean esVacia() {
-		if (tope == -1) {
-			return true;
-		} else {
-			return false;
-		}
+		return tope == -1;
 	}
 
 	boolean esLlena() {
-		if (tope == (max - 1)) {
-			return true;
-		} else {
-			return false;
-		}
+		return tope == (max - 1);
 	}
 
 	void adicionar(int x) {
 		// Si la pila esta llena no adicionamos
-		if (this.esLlena()) {
+		if (esLlena()) {
 			System.out.println("Pila llena");
 		} else {
 			// Si no esta llena recorremos el tope y
@@ -43,9 +36,10 @@ public class PilaNum extends Vector {
 	}
 
 	// Funcion que devuelve el ultimo elemento
+	// Returns -1 when the stack is empty
 	int eliminar() {
 		int x = -1;
-		if (this.esVacia()) {
+		if (esVacia()) {
 			System.out.println("Pila vacia");
 		} else {
 			x = v[tope];
@@ -58,31 +52,33 @@ public class PilaNum extends Vector {
 	void llenar(int n) {
 		for (int i = 0; i < n; i++) {
 			int x = Leer.datoInt();
-			this.adicionar(x);
+			adicionar(x);
 		}
 	}
 
 	// Si quiero traspasar TODOD el contenido
 	// de una pila a otra...
+	// Moving the elements reverses their order
 	void vaciar(PilaNum Z) {
 		while (!Z.esVacia()) {
 			int x = Z.eliminar();
-			this.adicionar(x);
+			adicionar(x);
 		}
 	}
 
+	// Elements must be popped to be read, so an auxiliary stack restores them
 	void mostrar() {
-		if (this.esVacia()) {
+		if (esVacia()) {
 			System.out.println("Pila vacia");
 		} else {
 			System.out.println("Datos de la Pila:");
 			PilaNum auxPila = new PilaNum();
-			while (!this.esVacia()) {
-				int x = this.eliminar();
+			while (!esVacia()) {
+				int x = eliminar();
 				System.out.println(x);
 				auxPila.adicionar(x);
 			}
-			this.vaciar(auxPila);
+			vaciar(auxPila);
 		}
 	}
 

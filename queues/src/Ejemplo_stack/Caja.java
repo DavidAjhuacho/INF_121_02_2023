@@ -1,6 +1,7 @@
 package Ejemplo_stack;
 
 
+/** A box with its area, color and content. */
 public class Caja {
 	private double area;
 	private String color, contenido;

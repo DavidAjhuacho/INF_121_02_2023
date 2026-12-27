@@ -2,19 +2,12 @@ package Ejemplo_stack;
 
 import java.util.Stack; //La libreria de la pila
 
+/** Example of the Java Stack class. */
 public class Main {
 
 	public static void main(String[] args) {
 
-		// Una pila de tipo int
-		Stack<Integer> pila1 = new Stack<Integer>(); 
-		// Una pila de tipo String
-		Stack<String> pila2 = new Stack<String>();
-		// Una pila de caracteres
-		Stack<Character> pila3 = new Stack<Character>();
-
 		// Una pila de un objeto creado (La caja de la anterior clase :v)
-		Stack<Double> pila4 = new Stack<Double>();
 		Stack<Caja> pilaCaja = new Stack<Caja>();
 		Caja c1 = new Caja();
 		Caja c2 = new Caja();

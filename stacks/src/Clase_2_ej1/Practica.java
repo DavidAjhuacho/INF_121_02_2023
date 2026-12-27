@@ -1,5 +1,6 @@
 package Clase_2_ej1;
 
+/** A practice with its number, grade and student name. */
 public class Practica {
 	// encapsulamos los atributos
 	private int nroPractica, nota;

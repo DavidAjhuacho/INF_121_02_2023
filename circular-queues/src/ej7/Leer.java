@@ -4,6 +4,7 @@ package ej7;
 
 import java.io.*;
 
+/** Reads console input; invalid numbers return MIN_VALUE or NaN. */
 public class Leer {
 	public static String dato() {
 		String cadena = "";

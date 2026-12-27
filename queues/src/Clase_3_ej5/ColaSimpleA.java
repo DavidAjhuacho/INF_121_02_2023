@@ -1,26 +1,18 @@
 package Clase_3_ej5;
 
+/** Simple array-based queue of Automovil objects. */
 public class ColaSimpleA extends ColaA {
 	ColaSimpleA() {
-		super();
 	}
 
 	// Para ver si una cola esta vacia
 	boolean esVacia() {
-		if (fr == fi) {
-			return true;
-		} else {
-			return false;
-		}
+		return fr == fi;
 	}
 
 	// Para ver si una cola esta llena
 	boolean esLlena() {
-		if (fi == max - 1) {
-			return true;
-		} else {
-			return false;
-		}
+		return fi == max - 1;
 	}
 
 	void adicionar(Automovil x) {
@@ -32,6 +24,7 @@ public class ColaSimpleA extends ColaA {
 		}
 	}
 
+	// Only fr moves, so freed slots are not reused; returns a blank object when empty
 	Automovil eliminar() {
 		Automovil x = new Automovil();
 		if (esVacia()) {
@@ -55,12 +48,14 @@ public class ColaSimpleA extends ColaA {
 		return fi - fr;
 	}
 
+	// Moves everything from Z to this queue, keeping the order
 	void vaciar(ColaSimpleA Z) {
 		while (!Z.esVacia()) {
 			adicionar(Z.eliminar());
 		}
 	}
 
+	// Elements must be removed to be read, so an auxiliary queue restores them
 	void mostrar() {
 		if (esVacia()) {
 			System.out.println("Cola simple vacia");

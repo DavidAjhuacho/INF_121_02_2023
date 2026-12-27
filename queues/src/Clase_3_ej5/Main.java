@@ -1,8 +1,10 @@
 package Clase_3_ej5;
 
+/** Exercises with a simple queue of cars. */
 public class Main {
 
 	// a) Ordenar por año ascend.
+	// Each round moves the cars with the smallest year to ord
 	static void ordenarAsc(ColaSimpleA A) {
 		ColaSimpleA aux = new ColaSimpleA();
 		ColaSimpleA ord = new ColaSimpleA();
@@ -31,6 +33,7 @@ public class Main {
 	}
 
 	// Inciso b)
+	// Shows the plates of the oldest cars; two passes because the smallest year must be known first
 	static void mostrarPlaca(ColaSimpleA A) {
 		// Vamos a resolver esto sin colaAuxiliar
 		int añoPeque = 1000000;
@@ -41,7 +44,6 @@ public class Main {
 				añoPeque = x.getAño();
 			}
 			A.adicionar(x);
-			;
 		}
 		// ahora mostramos las placas con una estructura auxiliar
 		ColaSimpleA aux = new ColaSimpleA();
@@ -55,6 +57,7 @@ public class Main {
 		A.vaciar(aux);
 	}
 
+	// Inciso c) groups by brand: takes one car and gathers all others with its brand
 	static void agrupar(ColaSimpleA A) {
 		ColaSimpleA aux = new ColaSimpleA();
 		ColaSimpleA resp = new ColaSimpleA();

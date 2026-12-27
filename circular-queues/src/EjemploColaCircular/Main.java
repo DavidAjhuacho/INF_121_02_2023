@@ -1,9 +1,9 @@
 package EjemploColaCircular;
 
+/** Example of a circular queue of integers. */
 public class Main {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
 		ColaCircularN A=new ColaCircularN();
 		int n=Leer.datoInt();
 		A.llenar(n);

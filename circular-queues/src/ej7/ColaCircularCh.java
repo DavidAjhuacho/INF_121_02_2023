@@ -1,34 +1,30 @@
 package ej7;
 
+/** Circular array-based queue of characters. */
 public class ColaCircularCh extends ColaCh {
 
 	ColaCircularCh() {
-		super();
 	}
 
 	// Que metodos/funciones tiene una cola circular?
 
 	// Para ver el nroElementos
+	// Adding max avoids a negative result when fi has wrapped around
 	int nroElem() {
 		return ((fi - fr) + max) % max;
 	}
 
 	// Para ver si esta vacia la CC
 	boolean esVacia() {
-		if (nroElem() == 0) {
-			return true;
-		}
-		return false;
+		return nroElem() == 0;
 	}
 
+	// One slot stays free, otherwise full and empty would look the same
 	boolean esLlena() {
-		if (nroElem() == max - 1) {
-			return true;
-		} else {
-			return false;
-		}
+		return nroElem() == max - 1;
 	}
 
+	// The modulo returns to the start of the array to reuse freed slots
 	void adicionar(char x) {
 		if (!esLlena()) {
 			fi = (fi + 1) % max;
@@ -38,6 +34,7 @@ public class ColaCircularCh extends ColaCh {
 		}
 	}
 
+	// fr also wraps around; returns a blank space when empty
 	char eliminar() {
 		char x = ' ';
 		if (!esVacia()) {
@@ -56,12 +53,14 @@ public class ColaCircularCh extends ColaCh {
 		}
 	}
 
+	// Moves everything from Z to this queue, keeping the order
 	void vaciar(ColaCircularCh Z) {
 		while (!Z.esVacia()) {
 			adicionar(Z.eliminar());
 		}
 	}
 
+	// Elements must be removed to be read, so an auxiliary queue restores them
 	void mostrar() {
 		if (esVacia()) {
 			System.out.println("Cola circular vacia");

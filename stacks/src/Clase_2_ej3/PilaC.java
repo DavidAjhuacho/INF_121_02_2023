@@ -1,6 +1,7 @@
 package Clase_2_ej3;
 
 
+/** Array-based stack of Caja objects. */
 public class PilaC extends Vector {
 	// Ponemos los atributos y los encapsulamos
 	private int tope;
@@ -16,24 +17,16 @@ public class PilaC extends Vector {
 	// Creamos una funcion booleana
 
 	boolean esVacia() {
-		if (tope == -1) {
-			return true;
-		} else {
-			return false;
-		}
+		return tope == -1;
 	}
 
 	boolean esLlena() {
-		if (tope == (max - 1)) {
-			return true;
-		} else {
-			return false;
-		}
+		return tope == (max - 1);
 	}
 
 	void adicionar(Caja x) {
 		// Si la pila esta llena no adicionamos
-		if (this.esLlena()) {
+		if (esLlena()) {
 			System.out.println("Pila llena");
 		} else {
 			// Si no esta llena recorremos el tope y
@@ -44,9 +37,10 @@ public class PilaC extends Vector {
 	}
 
 	// Funcion que devuelve el ultimo elemento
+	// Returns a blank object when empty, so callers never get null
 	Caja eliminar() {
 		Caja x=new Caja();
-		if (this.esVacia()) {
+		if (esVacia()) {
 			System.out.println("Pila vacia");
 		} else {
 			x = v[tope];
@@ -60,31 +54,33 @@ public class PilaC extends Vector {
 		for (int i = 0; i < n; i++) {
 			Caja x=new Caja();
 			x.leer();
-			this.adicionar(x);
+			adicionar(x);
 		}
 	}
 
 	// Si quiero traspasar TODOD el contenido
 	// de una pila a otra...
+	// Moving the elements reverses their order
 	void vaciar(PilaC Z) {
 		while (!Z.esVacia()) {
 			Caja x = Z.eliminar();
-			this.adicionar(x);
+			adicionar(x);
 		}
 	}
 
+	// Elements must be popped to be read, so an auxiliary stack restores them
 	void mostrar() {
-		if (this.esVacia()) {
+		if (esVacia()) {
 			System.out.println("Pila vacia");
 		} else {
 			System.out.println("Datos de la Pila:");
 			PilaC auxPila = new PilaC();
-			while (!this.esVacia()) {
-				Caja x = this.eliminar();
+			while (!esVacia()) {
+				Caja x = eliminar();
 				x.mostrar();
 				auxPila.adicionar(x);
 			}
-			this.vaciar(auxPila);
+			vaciar(auxPila);
 		}
 	}
 
